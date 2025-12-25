@@ -11,3 +11,15 @@ def count_lines(text):
 def count_characters(text):
     "\"\"\"Подсчитываем количество символов (без пробелов)\"\"\""
     return len(text.replace(" ", "").replace("\n", ""))
+
+def extract_keywords(text, n=5):
+    """Извлекаем n самых частых слов"""
+    words = text.lower().split()
+    word_count = {}
+
+    for word in words:
+        if len(word) > 3: # Игнорируем короткие слова
+            word_count[word] = word_count.get(word, 0) + 1
+
+    sorted_words = sorted(word_count.items(), key=lambda x: x[1], reverse=True)
+    return [word for word, count in sorted_words[:n]]
