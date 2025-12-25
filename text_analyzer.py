@@ -11,3 +11,10 @@ def count_lines(text):
 def count_characters(text):
     "\"\"\"Подсчитываем количество символов (без пробелов)\"\"\""
     return len(text.replace(" ", "").replace("\n", ""))
+def text_statistics(text):
+    """Полная статистика текста"""
+    return {
+        'words': count_words(text),
+        'characters': count_characters(text),
+        'sentiment': analyze_sentiment(text)
+    }
