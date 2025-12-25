@@ -7,3 +7,7 @@ def count_lines(text):
     "\"\"\"Подсчитывает количество строк в тексте\"\"\""
     lines = text.split('\n')
     return len(lines)
+
+def count_characters(text):
+    "\"\"\"Подсчитываем количество символов (без пробелов)\"\"\""
+    return len(text.replace(" ", "").replace("\n", ""))
